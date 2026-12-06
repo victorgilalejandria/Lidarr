@@ -77,6 +77,16 @@ class ArtistDetails extends Component {
     };
   }
 
+  componentDidUpdate(prevProps) {
+    if (prevProps.isPopulated && !this.props.isPopulated) {
+      this.setState({
+        allExpanded: false,
+        allCollapsed: false,
+        expandedState: {}
+      });
+    }
+  }
+
   //
   // Listeners
 
@@ -629,7 +639,6 @@ class ArtistDetails extends Component {
                           artistId={id}
                           name={albumType}
                           label={albumType}
-                          {...albumType}
                           isExpanded={expandedState[albumType]}
                           onExpandPress={this.onExpandPress}
                         />

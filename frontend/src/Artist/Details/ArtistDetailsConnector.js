@@ -12,6 +12,7 @@ import { clearQueueDetails, fetchQueueDetails } from 'Store/Actions/queueActions
 import { clearTrackFiles, fetchTrackFiles } from 'Store/Actions/trackFileActions';
 import createAllArtistSelector from 'Store/Selectors/createAllArtistSelector';
 import createCommandsSelector from 'Store/Selectors/createCommandsSelector';
+import getAlbumTypeGroup, { compareAlbumTypeGroups } from 'Utilities/Album/getAlbumTypeGroup';
 import { findCommand, isCommandExecuting } from 'Utilities/Command';
 import { registerPagePopulator, unregisterPagePopulator } from 'Utilities/pagePopulator';
 import ArtistDetails from './ArtistDetails';
@@ -28,7 +29,10 @@ const selectAlbums = createSelector(
 
     const hasAlbums = !!items.length;
     const hasMonitoredAlbums = items.some((e) => e.monitored);
-    const albumTypes = _.uniq(_.map(items, 'albumType'));
+    const albumGroups = _.uniqBy(
+      items.map((item) => getAlbumTypeGroup(item)),
+      'label'
+    );
 
     return {
       isAlbumsFetching: isFetching,
@@ -36,7 +40,7 @@ const selectAlbums = createSelector(
       albumsError: error,
       hasAlbums,
       hasMonitoredAlbums,
-      albumTypes
+      albumGroups
     };
   }
 );
@@ -84,7 +88,7 @@ function createMapStateToProps() {
         albumsError,
         hasAlbums,
         hasMonitoredAlbums,
-        albumTypes
+        albumGroups
       } = albums;
 
       const {
@@ -94,7 +98,10 @@ function createMapStateToProps() {
         hasTrackFiles
       } = trackFiles;
 
-      const sortedAlbumTypes = _.orderBy(albumTypes);
+      const sortedAlbumTypes = albumGroups
+        .slice()
+        .sort(compareAlbumTypeGroups)
+        .map((group) => group.label);
 
       const previousArtist = sortedArtist[artistIndex - 1] || _.last(sortedArtist);
       const nextArtist = sortedArtist[artistIndex + 1] || _.first(sortedArtist);

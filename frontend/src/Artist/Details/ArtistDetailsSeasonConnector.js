@@ -9,6 +9,7 @@ import createClientSideCollectionSelector from 'Store/Selectors/createClientSide
 import createCommandsSelector from 'Store/Selectors/createCommandsSelector';
 import createDimensionsSelector from 'Store/Selectors/createDimensionsSelector';
 import createUISettingsSelector from 'Store/Selectors/createUISettingsSelector';
+import getAlbumTypeGroup from 'Utilities/Album/getAlbumTypeGroup';
 import ArtistDetailsSeason from './ArtistDetailsSeason';
 
 function createMapStateToProps() {
@@ -20,7 +21,7 @@ function createMapStateToProps() {
     createDimensionsSelector(),
     createUISettingsSelector(),
     (label, albums, artist, commands, dimensions, uiSettings) => {
-      const albumsByType = albums.items.filter(({ albumType }) => albumType === label);
+      const albumsByType = albums.items.filter((album) => getAlbumTypeGroup(album).label === label);
 
       return {
         items: albumsByType,
