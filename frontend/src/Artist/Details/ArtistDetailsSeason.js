@@ -12,6 +12,7 @@ import Popover from 'Components/Tooltip/Popover';
 import { icons, kinds, sizes, sortDirections, tooltipPositions } from 'Helpers/Props';
 import OrganizePreviewModalConnector from 'Organize/OrganizePreviewModalConnector';
 import TrackFileEditorModal from 'TrackFile/Editor/TrackFileEditorModal';
+import { getNormalizedSecondaryTypes } from 'Utilities/Album/getAlbumTypeGroup';
 import isBefore from 'Utilities/Date/isBefore';
 import formatBytes from 'Utilities/Number/formatBytes';
 import translate from 'Utilities/String/translate';
@@ -120,12 +121,21 @@ class ArtistDetailsSeason extends Component {
       uiSettings
     } = this.props;
 
-    const expand = _.some(items, (item) =>
-      ((item.albumType === 'Album') && uiSettings.expandAlbumByDefault) ||
+    const expand = _.some(items, (item) => {
+      const hasSecondaryTypes = getNormalizedSecondaryTypes(item.secondaryTypes).length > 0;
+
+      if (hasSecondaryTypes) {
+        return false;
+      }
+
+      return (
+        ((item.albumType === 'Album') && uiSettings.expandAlbumByDefault) ||
         ((item.albumType === 'Single') && uiSettings.expandSingleByDefault) ||
         ((item.albumType === 'EP') && uiSettings.expandEPByDefault) ||
         ((item.albumType === 'Broadcast') && uiSettings.expandBroadcastByDefault) ||
-        ((item.albumType === 'Other') && uiSettings.expandOtherByDefault));
+        ((item.albumType === 'Other') && uiSettings.expandOtherByDefault)
+      );
+    });
 
     onExpandPress(name, expand);
   }

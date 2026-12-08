@@ -20,6 +20,7 @@
 .albumTypeLabel {
   margin-right: 10px;
   margin-left: 5px;
+  min-width: 0;
 }
 
 .albumCount {
@@ -30,26 +31,32 @@
 
 .albumCountTooltip {
   display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sizeOnDisk {
+  flex-shrink: 0;
   margin-left: 10px;
   color: #777;
+  white-space: nowrap;
   font-size: $defaultFontSize;
 }
 
 .expandButton {
   composes: link from '~Components/Link/Link.css';
 
-  flex-grow: 1;
-  width: 100%;
+  align-self: stretch;
+  flex: 1 0 auto;
   text-align: center;
 }
 
 .left {
   display: flex;
   align-items: center;
-  flex: 0 1 350px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(50% - 24px);
 }
 
 .left,
@@ -121,6 +128,18 @@
     border-right: 0;
     border-left: 0;
     border-radius: 0;
+  }
+
+  .left {
+    max-width: none;
+  }
+
+  .expandButton {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 0 40px;
+    padding-right: 10px;
   }
 
   .expandButtonIcon {

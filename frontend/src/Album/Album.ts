@@ -17,6 +17,7 @@ interface Album extends ModelBase {
   overview: string;
   disambiguation?: string;
   albumType: string;
+  secondaryTypes?: string[];
   monitored: boolean;
   releaseDate: string;
   statistics: Statistics;
